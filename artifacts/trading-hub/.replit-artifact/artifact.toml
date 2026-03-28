@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Under Tracker"
+version = "1.0.0"
+id = "artifacts/trading-hub"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 3000
+
+[services.development]
+run = "pnpm --filter @workspace/trading-hub run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/trading-hub", "run", "build" ]
+publicDir = "artifacts/trading-hub/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "3000"
+BASE_PATH = "/"

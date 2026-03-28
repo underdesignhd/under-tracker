@@ -1,0 +1,20 @@
+[Unit]
+Description=Under Tracker - Aplicacion de trading
+Documentation=https://github.com/under-tracker
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__PROJECT_DIR__/artifacts/api-server
+EnvironmentFile=__PROJECT_DIR__/.env.local
+ExecStart=/usr/bin/node --enable-source-maps __PROJECT_DIR__/artifacts/api-server/dist/index.mjs
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=undertracker
+
+[Install]
+WantedBy=multi-user.target
